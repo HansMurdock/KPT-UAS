@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# Runtime generated checkpoints & ad-hoc cluster render outputs
+storage/checkpoints/*
+!storage/checkpoints/.gitkeep
+storage/outputs/*.npy
+storage/outputs/cluster_*.png
+storage/outputs/benchmark_*.png
+storage/outputs/smoke_*.png
+*.log
+
+# OS / IDE / Local AI Skill tooling
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.taste-skill/
+SKILL/

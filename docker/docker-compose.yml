@@ -1,0 +1,126 @@
+# Distributed 3D Ray Tracing & Fractal Render Farm — Docker Compose + Monitoring Stack (Bonus +5%)
+#
+# Scale workers effortlessly to 2, 4, 8, or 16 nodes:
+#   docker compose -f docker/docker-compose.yml up --build --scale worker=4
+#   docker compose -f docker/docker-compose.yml up --scale worker=8
+#   docker compose -f docker/docker-compose.yml up --scale worker=16
+#
+# Simulate sudden Fault Tolerance failure:
+#   docker kill <worker_container_name>
+
+services:
+  master:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: renderfarm-master
+    ports:
+      - "8000:8000"
+    environment:
+      - RENDERFARM_MASTER_HOST=0.0.0.0
+      - RENDERFARM_MASTER_PORT=8000
+      - RENDERFARM_STORAGE_DIR=/app/storage
+      - RENDERFARM_SCENES_DIR=/app/scenes
+      - RENDERFARM_HEARTBEAT_TIMEOUT=3.0
+    volumes:
+      - renderfarm_shared:/app/storage
+      - ../scenes:/app/scenes:ro
+    networks:
+      - renderfarm_net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  worker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command:
+      - python
+      - -m
+      - src.cluster.worker
+      - --master-url
+      - http://master:8000
+      - --control-host
+      - 0.0.0.0
+      - --control-port
+      - "9100"
+      - --threads
+      - "2"
+    environment:
+      - RENDERFARM_MASTER_URL=http://master:8000
+      - RENDERFARM_STORAGE_DIR=/app/storage
+      - RENDERFARM_SCENES_DIR=/app/scenes
+      - RENDERFARM_HEARTBEAT_INTERVAL=1.0
+      - NUMBA_NUM_THREADS=2
+    depends_on:
+      master:
+        condition: service_healthy
+    deploy:
+      replicas: 4
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1G
+    volumes:
+      - renderfarm_shared:/app/storage
+      - ../scenes:/app/scenes:ro
+    networks:
+      - renderfarm_net
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: renderfarm-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=24h"
+    depends_on:
+      - master
+    networks:
+      - renderfarm_net
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    container_name: renderfarm-cadvisor
+    ports:
+      - "8080:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    networks:
+      - renderfarm_net
+
+  grafana:
+    image: grafana/grafana:11.2.2
+    container_name: renderfarm-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
+      - GF_SECURITY_ALLOW_EMBEDDING=true
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+    networks:
+      - renderfarm_net
+
+volumes:
+  renderfarm_shared:
+    driver: local
+
+networks:
+  renderfarm_net:
+    driver: bridge

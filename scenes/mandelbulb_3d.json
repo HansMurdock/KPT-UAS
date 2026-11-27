@@ -1,0 +1,27 @@
+{
+  "name": "3D Mandelbulb Fractal + Matrix Convolution",
+  "engine": "mandelbulb_3d",
+  "description": "Fraktal 3D Mandelbulb pangkat-8 berbasis ray marching & matriks kamera 4x4, dipadukan konvolusi matriks 3x3 Sharpen dan 5x5 Bloom (Opsi B Cetak Biru).",
+  "samples_per_pixel": 1,
+  "max_bounces": 1,
+  "camera": {
+    "eye": [2.05, 1.25, 2.45],
+    "target": [0.0, 0.0, 0.0],
+    "up": [0.0, 1.0, 0.0],
+    "fov_deg": 42.0
+  },
+  "fractal": {
+    "power": 8.0,
+    "max_ray_steps": 90,
+    "max_iterations": 10,
+    "bailout": 2.0,
+    "epsilon": 0.0012,
+    "max_dist": 6.0
+  },
+  "convolution": {
+    "enabled": true,
+    "sharpen_strength": 0.42,
+    "bloom_strength": 0.34,
+    "bloom_threshold": 0.62
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "name": "3D Ray Tracing — Crystal & Chrome Studio",
+  "engine": "raytracing_3d",
+  "description": "Scene 3D Ray Tracing dengan matriks transformasi kamera 4x4, bola kaca refraktif (Fresnel/Snell IOR 1.52), cermin krom, logam emas, bayangan ganda, dan lantai checkerboard reflektif (beban komputasi non-seragam ideal untuk uji dynamic scheduling).",
+  "samples_per_pixel": 2,
+  "max_bounces": 5,
+  "camera": {
+    "eye": [0.0, 2.55, 8.85],
+    "target": [0.0, 1.15, 0.0],
+    "up": [0.0, 1.0, 0.0],
+    "fov_deg": 45.0
+  },
+  "sky": {
+    "horizon": [0.76, 0.86, 0.98],
+    "zenith": [0.06, 0.14, 0.34],
+    "sun_dir": [0.55, 0.65, -0.52],
+    "sun_color": [1.0, 0.94, 0.82]
+  },
+  "floor": {
+    "enabled": true,
+    "y": 0.0,
+    "color_a": [0.12, 0.14, 0.19],
+    "color_b": [0.86, 0.89, 0.94],
+    "checker_scale": 1.15,
+    "reflectivity": 0.28,
+    "specular": 0.45,
+    "shininess": 64.0
+  },
+  "lights": [
+    {
+      "position": [6.5, 9.5, 5.5],
+      "color": [1.0, 0.96, 0.90],
+      "intensity": 1.15
+    },
+    {
+      "position": [-7.0, 6.0, 4.0],
+      "color": [0.55, 0.78, 1.0],
+      "intensity": 0.68
+    },
+    {
+      "position": [0.0, 7.0, -6.5],
+      "color": [1.0, 0.68, 0.45],
+      "intensity": 0.45
+    }
+  ],
+  "spheres": [
+    {
+      "name": "Central Refractive Glass",
+      "center": [0.0, 1.45, 0.3],
+      "radius": 1.45,
+      "color": [0.95, 0.98, 1.0],
+      "ambient": 0.04,
+      "diffuse": 0.08,
+      "specular": 0.95,
+      "shininess": 240.0,
+      "reflectivity": 0.15,
+      "transparency": 0.92,
+      "ior": 1.52
+    },
+    {
+      "name": "Chrome Mirror Left",
+      "center": [-2.75, 1.25, -0.65],
+      "radius": 1.25,
+      "color": [0.88, 0.92, 0.98],
+      "ambient": 0.05,
+      "diffuse": 0.14,
+      "specular": 0.95,
+      "shininess": 200.0,
+      "reflectivity": 0.86,
+      "transparency": 0.0,
+      "ior": 1.0
+    },
+    {
+      "name": "Polished Gold Right",
+      "center": [2.75, 1.25, -0.55],
+      "radius": 1.25,
+      "color": [0.98, 0.76, 0.28],
+      "ambient": 0.08,
+      "diffuse": 0.35,
+      "specular": 0.92,
+      "shininess": 140.0,
+      "reflectivity": 0.64,
+      "transparency": 0.0,
+      "ior": 1.0
+    },
+    {
+      "name": "Ruby Ceramic Front-Left",
+      "center": [-1.55, 0.62, 2.25],
+      "radius": 0.62,
+      "color": [0.88, 0.14, 0.24],
+      "ambient": 0.08,
+      "diffuse": 0.72,
+      "specular": 0.75,
+      "shininess": 96.0,
+      "reflectivity": 0.26,
+      "transparency": 0.0,
+      "ior": 1.0
+    },
+    {
+      "name": "Emerald Glass Front-Right",
+      "center": [1.65, 0.58, 2.35],
+      "radius": 0.58,
+      "color": [0.14, 0.88, 0.58],
+      "ambient": 0.05,
+      "diffuse": 0.18,
+      "specular": 0.9,
+      "shininess": 180.0,
+      "reflectivity": 0.18,
+      "transparency": 0.78,
+      "ior": 1.48
+    },
+    {
+      "name": "Cobalt Back-Left",
+      "center": [-1.9, 0.95, -3.4],
+      "radius": 0.95,
+      "color": [0.16, 0.42, 0.95],
+      "ambient": 0.08,
+      "diffuse": 0.65,
+      "specular": 0.7,
+      "shininess": 88.0,
+      "reflectivity": 0.38,
+      "transparency": 0.0,
+      "ior": 1.0
+    },
+    {
+      "name": "Violet Back-Right",
+      "center": [1.95, 0.95, -3.5],
+      "radius": 0.95,
+      "color": [0.62, 0.24, 0.92],
+      "ambient": 0.08,
+      "diffuse": 0.62,
+      "specular": 0.72,
+      "shininess": 96.0,
+      "reflectivity": 0.42,
+      "transparency": 0.0,
+      "ior": 1.0
+    },
+    {
+      "name": "Floating Cyan Orb",
+      "center": [-0.05, 3.35, -1.65],
+      "radius": 0.55,
+      "color": [0.12, 0.86, 0.98],
+      "ambient": 0.15,
+      "diffuse": 0.45,
+      "specular": 0.95,
+      "shininess": 160.0,
+      "reflectivity": 0.55,
+      "transparency": 0.0,
+      "ior": 1.0
+    },
+    {
+      "name": "Amber Accent Mini",
+      "center": [0.22, 0.38, 3.05],
+      "radius": 0.38,
+      "color": [1.0, 0.54, 0.12],
+      "ambient": 0.10,
+      "diffuse": 0.68,
+      "specular": 0.8,
+      "shininess": 110.0,
+      "reflectivity": 0.32,
+      "transparency": 0.0,
+      "ior": 1.0
+    },
+    {
+      "name": "Pearl Mini Left",
+      "center": [-3.65, 0.45, 1.55],
+      "radius": 0.45,
+      "color": [0.95, 0.94, 0.90],
+      "ambient": 0.10,
+      "diffuse": 0.60,
+      "specular": 0.85,
+      "shininess": 120.0,
+      "reflectivity": 0.45,
+      "transparency": 0.0,
+      "ior": 1.0
+    },
+    {
+      "name": "Obsidian Mirror Right",
+      "center": [3.75, 0.48, 1.45],
+      "radius": 0.48,
+      "color": [0.16, 0.18, 0.24],
+      "ambient": 0.04,
+      "diffuse": 0.20,
+      "specular": 0.95,
+      "shininess": 220.0,
+      "reflectivity": 0.78,
+      "transparency": 0.0,
+      "ior": 1.0
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+tile_size,total_tiles,time_sec,avg_comm_latency_ms,comm_overhead_pct,load_imbalance_pct,throughput_tiles_s
+32,16384,2.989142,0.0211,1.45,0.1643,5481.1723
+128,1024,3.24933,0.1075,0.4247,0.3127,315.1419
+512,64,2.950262,0.3863,0.1087,3.7348,21.693

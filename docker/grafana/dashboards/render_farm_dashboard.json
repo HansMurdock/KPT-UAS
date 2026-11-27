@@ -1,0 +1,104 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 0 },
+      "id": 1,
+      "title": "Active Worker Nodes",
+      "type": "stat",
+      "targets": [{ "expr": "renderfarm_workers_active", "refId": "A" }]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 0 },
+      "id": 2,
+      "title": "Live Throughput (Tiles/s)",
+      "type": "stat",
+      "targets": [{ "expr": "renderfarm_throughput_tiles_per_sec", "refId": "A" }]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 0 },
+      "id": 3,
+      "title": "Total Re-queued Tiles (Faults)",
+      "type": "stat",
+      "targets": [{ "expr": "renderfarm_tiles_requeued_total", "refId": "A" }]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 0 },
+      "id": 4,
+      "title": "Detected Node Failures",
+      "type": "stat",
+      "targets": [{ "expr": "renderfarm_workers_dead_total", "refId": "A" }]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 5 },
+      "id": 5,
+      "title": "Throughput (Tiles / sec)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "renderfarm_throughput_tiles_per_sec",
+          "legendFormat": "Cluster Throughput",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 5 },
+      "id": 6,
+      "title": "Worker CPU Utilization (%)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "renderfarm_worker_cpu_percent",
+          "legendFormat": "{{worker_id}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 13 },
+      "id": 7,
+      "title": "Tiles Completed per Worker",
+      "type": "bargauge",
+      "targets": [
+        {
+          "expr": "sum by (worker_id) (renderfarm_tiles_completed_total)",
+          "legendFormat": "{{worker_id}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 13 },
+      "id": 8,
+      "title": "Communication Latency P95 (ms)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(renderfarm_tile_network_latency_ms_bucket[1m])) by (le))",
+          "legendFormat": "P95 Network Latency (ms)",
+          "refId": "A"
+        }
+      ]
+    }
+  ],
+  "refresh": "2s",
+  "schemaVersion": 39,
+  "tags": ["hpc", "renderfarm", "uas-kpt"],
+  "time": { "from": "now-15m", "to": "now" },
+  "title": "HPC Distributed 3D Render Farm — Live Telemetry",
+  "uid": "hpc-renderfarm-main"
+}

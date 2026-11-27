@@ -1,0 +1,30 @@
+/* Design Tokens — RENDERFARM HPC Workstation
+   Synthesized from design-taste-frontend (soot-pale-lime + Schibsted Grotesk)
+   and ui-ux-pro-max (Minimalism & Swiss Style + Technical Monospace) */
+
+:root {
+  --bg: #0f0f0f;
+  --bg-viewport: #09090a;
+  --surface: #161618;
+  --surface-elevated: #1c1c1f;
+  --surface-hover: #232327;
+  --border: #27272c;
+  --border-strong: #3a3a42;
+
+  --ink: #f4f4f6;
+  --ink-secondary: #c4c4cc;
+  --ink-muted: #8e8e98;
+
+  --accent: #dafa9c;
+  --accent-hover: #e5ffba;
+  --accent-ink: #0f0f0f;
+
+  --ok: #4ade80;
+  --warn: #f59e0b;
+  --danger: #f43f5e;
+
+  --font-sans: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+}

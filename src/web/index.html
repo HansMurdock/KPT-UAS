@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id" data-type="software" data-radius="sharp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="software" />
+  <meta name="theme-color" content="#0f0f0f" />
+  <title>RENDERFARM // HPC Distributed 3D Ray Tracing &amp; Fractal Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainWorkspace">Lewati ke ruang kerja utama</a>
+
+  <!-- Top Command Bar (52px architectural header) -->
+  <header class="command-bar">
+    <div class="brand-cluster">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+          <rect x="3" y="3" width="7" height="7" />
+          <rect x="14" y="3" width="7" height="7" />
+          <rect x="3" y="14" width="7" height="7" />
+          <path d="M14 14h7v7h-7z" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <div class="brand-title-row">
+          <span class="brand-name">RENDERFARM</span>
+          <span class="brand-spec">HPC 4096²</span>
+        </div>
+        <span class="brand-sub">Distributed 3D Ray Tracing &amp; Fractal Cluster &middot; UNSIL KPT</span>
+      </div>
+    </div>
+
+    <nav class="mode-nav" role="tablist" aria-label="Mode tampilan workbench">
+      <button class="mode-tab active" role="tab" aria-selected="true" aria-controls="tab-live" id="btnTabLive" data-tab="live">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" />
+          <path d="M3 9h18M9 3v18" />
+        </svg>
+        <span>Live Viewport</span>
+      </button>
+      <button class="mode-tab" role="tab" aria-selected="false" aria-controls="tab-compare" id="btnTabCompare" data-tab="compare">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="4" width="8" height="16" />
+          <rect x="13" y="4" width="8" height="16" />
+        </svg>
+        <span>Compare 1 vs N</span>
+      </button>
+      <button class="mode-tab" role="tab" aria-selected="false" aria-controls="tab-telemetry" id="btnTabTelemetry" data-tab="telemetry">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+        </svg>
+        <span>Telemetry</span>
+      </button>
+    </nav>
+
+    <div class="header-utilities">
+      <div id="wsStatusChip" class="status-chip status-warn" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="wsBadgeText">Connecting</span>
+      </div>
+      <a href="/metrics" target="_blank" rel="noopener" class="util-link" title="Buka endpoint Prometheus OpenMetrics">
+        <span>/metrics</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M7 17L17 7M9 7h8v8" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Unified Swiss Hairline Telemetry Ribbon -->
+  <section class="metric-ribbon" aria-label="Metrik klaster real-time">
+    <div class="metric-cell">
+      <div class="metric-top">
+        <span class="metric-label">Progress</span>
+        <span id="jobStatusBadge" class="state-tag state-idle">IDLE</span>
+      </div>
+      <div class="metric-val-row">
+        <span id="kpiProgress" class="metric-value is-accent">0.0%</span>
+        <span id="kpiTiles" class="metric-sub">0 / 0 tiles</span>
+      </div>
+    </div>
+
+    <div class="metric-cell">
+      <div class="metric-top">
+        <span class="metric-label">Elapsed Time</span>
+      </div>
+      <div class="metric-val-row">
+        <span id="kpiElapsed" class="metric-value">0.00 s</span>
+        <span id="kpiIntegrity" class="metric-sub">Integrity &mdash;</span>
+      </div>
+    </div>
+
+    <div class="metric-cell">
+      <div class="metric-top">
+        <span class="metric-label">Throughput</span>
+      </div>
+      <div class="metric-val-row">
+        <span id="kpiThroughput" class="metric-value">0.0 t/s</span>
+        <span id="kpiMpix" class="metric-sub">0.00 Mpx/s</span>
+      </div>
+    </div>
+
+    <div class="metric-cell">
+      <div class="metric-top">
+        <span class="metric-label">Comm Latency</span>
+      </div>
+      <div class="metric-val-row">
+        <span id="kpiLatency" class="metric-value">0.0 ms</span>
+        <span id="kpiCompute" class="metric-sub">Kernel 0.0 ms</span>
+      </div>
+    </div>
+
+    <div class="metric-cell">
+      <div class="metric-top">
+        <span class="metric-label">Cluster Nodes</span>
+      </div>
+      <div class="metric-val-row">
+        <span id="kpiWorkers" class="metric-value">0 / 0</span>
+        <span id="kpiAvgCpu" class="metric-sub">Avg CPU 0%</span>
+      </div>
+    </div>
+
+    <div class="metric-cell" id="faultMetricCell">
+      <div class="metric-top">
+        <span class="metric-label">Fault Recovery</span>
+      </div>
+      <div class="metric-val-row">
+        <span id="kpiRequeued" class="metric-value">0 tiles</span>
+        <span id="kpiTimeout" class="metric-sub">Timeout 3.0s</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main id="mainWorkspace" class="workbench">
+    <!-- TAB 1: 3-Column Studio Viewport Workbench -->
+    <div id="tab-live" class="tab-panel active" role="tabpanel" aria-labelledby="btnTabLive">
+      <div class="studio-layout">
+        <!-- LEFT RAIL: Job Inspector & Controls -->
+        <aside class="rail rail-left" aria-label="Konfigurasi render job">
+          <div class="rail-section">
+            <div class="section-head">
+              <h2>Render Job</h2>
+              <span class="mono-badge" id="engineBadge">RAYTRACE</span>
+            </div>
+
+            <div class="field">
+              <label for="sceneSelect">Compute Kernel &amp; Scene</label>
+              <div class="select-wrap">
+                <select id="sceneSelect"></select>
+              </div>
+              <p id="sceneDesc" class="field-hint"></p>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="resolutionSelect">Matrix Size</label>
+                <div class="select-wrap">
+                  <select id="resolutionSelect">
+                    <option value="4096" selected>4096 &times; 4096 (4K)</option>
+                    <option value="2048">2048 &times; 2048 (2K)</option>
+                    <option value="1024">1024 &times; 1024 (1K)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="tileSizeSelect">Tile Size</label>
+                <div class="select-wrap">
+                  <select id="tileSizeSelect">
+                    <option value="32">32 &times; 32 px</option>
+                    <option value="128" selected>128 &times; 128 px</option>
+                    <option value="256">256 &times; 256 px</option>
+                    <option value="512">512 &times; 512 px</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="sppSelect">Sampling</label>
+                <div class="select-wrap">
+                  <select id="sppSelect">
+                    <option value="1">1 SPP &middot; Fast</option>
+                    <option value="2" selected>2 SPP &middot; Std</option>
+                    <option value="4">4 SPP &middot; Heavy</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="schedSelect">Scheduler</label>
+                <div class="select-wrap">
+                  <select id="schedSelect">
+                    <option value="dynamic" selected>Dynamic Queue</option>
+                    <option value="static">Static Block</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-group">
+              <button id="btnStartRender" class="btn btn-primary" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+                <span>Start 4K Render</span>
+              </button>
+              <button id="btnCancelRender" class="btn btn-secondary btn-icon-text" type="button" disabled aria-label="Hentikan render aktif">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="5" y="5" width="14" height="14" />
+                </svg>
+                <span>Stop</span>
+              </button>
+            </div>
+
+            <div class="linear-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarTrack">
+              <div id="mainProgressBar" class="linear-progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Output Verification Card (appears when render completes) -->
+          <div id="outputActions" class="rail-section output-section hidden">
+            <div class="section-head">
+              <h2>Verified Output</h2>
+              <span class="state-tag state-ok">100% INTACT</span>
+            </div>
+            <div class="checksum-box">
+              <span class="checksum-label">SHA-256 Digest</span>
+              <div class="checksum-row">
+                <code id="shaBadge" class="checksum-code">&mdash;</code>
+                <button id="btnCopySha" class="btn-micro" type="button" title="Salin hash SHA-256" aria-label="Salin hash SHA-256">Copy</button>
+              </div>
+            </div>
+            <a id="btnDownloadPng" class="btn btn-outline-accent" href="#" download>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download Full PNG</span>
+            </a>
+          </div>
+
+          <!-- Compact Architecture Spec Reference -->
+          <div class="rail-section spec-section">
+            <div class="section-head">
+              <h2>Active Topology</h2>
+              <span class="mono-dim" id="specTileSummary">1,024 tiles</span>
+            </div>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>Compute Engine</dt>
+                <dd>Numba LLVM @njit</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Protocol</dt>
+                <dd>REST + WebSocket</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Task Ordering</dt>
+                <dd id="specOrder">Spiral Center-Out</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Fault Policy</dt>
+                <dd>Heartbeat + Re-queue</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+
+        <!-- CENTER STAGE: Full-Height 4K Bucket Rendering Viewport -->
+        <section class="viewport-stage" aria-label="Kanvas live bucket rendering">
+          <div class="viewport-toolbar">
+            <div class="viewport-info">
+              <span class="viewport-title" id="canvasTitle">Live Bucket Viewport</span>
+              <span class="viewport-meta" id="canvasMeta">4096 &times; 4096 px &middot; Siap mengeksekusi matriks terdistribusi</span>
+            </div>
+
+            <div class="viewport-tools">
+              <label class="switch-control">
+                <input type="checkbox" id="chkShowBoxes" checked />
+                <span>Worker Boxes</span>
+              </label>
+              <label class="switch-control">
+                <input type="checkbox" id="chkShowGrid" />
+                <span>Tile Grid</span>
+              </label>
+              <button id="btnFullscreen" class="tool-btn" type="button" title="Layar penuh kanvas" aria-label="Buka kanvas layar penuh">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9" />
+                  <polyline points="9 21 3 21 3 15" />
+                  <line x1="21" y1="3" x2="14" y2="10" />
+                  <line x1="3" y1="21" x2="10" y2="14" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="viewport-body" id="viewportBody">
+            <div class="canvas-frame" id="primaryStage">
+              <canvas id="primaryPixels" width="1024" height="1024"></canvas>
+              <canvas id="primaryOverlay" width="1024" height="1024"></canvas>
+
+              <div id="canvasEmptyOverlay" class="viewport-empty">
+                <div class="empty-reticle" aria-hidden="true">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                    <path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5" />
+                    <circle cx="12" cy="12" r="2.5" />
+                  </svg>
+                </div>
+                <h3>Viewport 4096 &times; 4096 Siap</h3>
+                <p>Pilih <em>Compute Kernel</em> pada panel kiri lalu tekan <strong>Start 4K Render</strong> untuk melihat distribusi <em>bucket</em> tiap node secara langsung.</p>
+              </div>
+
+              <!-- Live Pixel & Tile Coordinate HUD on Hover -->
+              <div id="cursorHud" class="cursor-hud hidden" aria-hidden="true">
+                <span id="hudCoords">XY: 0, 0</span>
+                <span class="hud-sep">/</span>
+                <span id="hudTile">Tile [0, 0]</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="viewport-footer">
+            <div class="legend-strip" id="workerLegend">
+              <span class="mono-dim">Menunggu registrasi worker...</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT RAIL: Live Cluster Nodes (Chaos Control) + Fault Event Console -->
+        <aside class="rail rail-right" aria-label="Node worker dan log toleransi kesalahan">
+          <div class="rail-section nodes-section">
+            <div class="section-head">
+              <h2>Cluster Nodes</h2>
+              <button id="btnSpawnWorker" class="btn-micro" type="button" title="Tambahkan proses worker lokal baru">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <span>Spawn</span>
+              </button>
+            </div>
+            <p class="section-caption">Klik <strong>Kill</strong> saat render berjalan untuk memutus proses node secara paksa (<code>SIGKILL</code>) dan menguji <em>auto re-queue</em>.</p>
+
+            <div id="workerList" class="worker-list" role="list">
+              <div class="empty-note">Menunggu worker node terhubung...</div>
+            </div>
+          </div>
+
+          <div class="rail-section console-section">
+            <div class="section-head">
+              <h2>Fault &amp; Event Console</h2>
+              <button id="btnClearLog" class="btn-micro" type="button">Clear</button>
+            </div>
+            <div id="eventLog" class="event-console" role="log" aria-live="polite"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- TAB 2: Side-by-Side Comparison (1 Node vs N Node) -->
+    <div id="tab-compare" class="tab-panel" role="tabpanel" aria-labelledby="btnTabCompare">
+      <div class="compare-shell">
+        <div class="compare-topbar">
+          <div>
+            <h2>Komparasi Side-by-Side: 1 Node Sekuensial vs N Node Paralel</h2>
+            <p class="section-caption">Scene dan parameter identik dieksekusi simultan: kiri dikunci 1 worker, kanan menggunakan seluruh sisa klaster.</p>
+          </div>
+          <div class="compare-actions">
+            <div class="select-wrap compact">
+              <select id="compareResSelect" aria-label="Resolusi komparasi">
+                <option value="1024">1024 &times; 1024</option>
+                <option value="2048" selected>2048 &times; 2048</option>
+                <option value="4096">4096 &times; 4096</option>
+              </select>
+            </div>
+            <button id="btnStartCompare" class="btn btn-primary" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+              <span>Run Comparison</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="speedup-strip">
+          <div class="speedup-primary">
+            <span class="metric-label">Live Speedup Ratio (S = T₁ / Tₙ)</span>
+            <span id="compareSpeedup" class="speedup-number">&mdash;</span>
+          </div>
+          <div class="speedup-col">
+            <span class="metric-label">Baseline &middot; 1 Node</span>
+            <span id="compareSingleStat" class="mono-stat">0.0% &middot; 0.00 s &middot; 0.0 t/s</span>
+          </div>
+          <div class="speedup-col">
+            <span class="metric-label">Distributed Cluster &middot; N Nodes</span>
+            <span id="compareParallelStat" class="mono-stat is-accent">0.0% &middot; 0.00 s &middot; 0.0 t/s</span>
+          </div>
+        </div>
+
+        <div class="compare-viewports">
+          <div class="compare-pane">
+            <div class="pane-head">
+              <span class="state-tag state-warn">SEQUENTIAL &middot; 1 NODE</span>
+              <span id="cmpLeftMeta" class="mono-dim">Idle</span>
+            </div>
+            <div class="pane-canvas-box">
+              <canvas id="cmpLeftPixels" width="512" height="512"></canvas>
+              <canvas id="cmpLeftOverlay" width="512" height="512"></canvas>
+            </div>
+            <div class="linear-progress">
+              <div id="cmpLeftBar" class="linear-progress-fill fill-amber" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="compare-pane">
+            <div class="pane-head">
+              <span class="state-tag state-ok" id="cmpRightBadge">PARALLEL &middot; N NODES</span>
+              <span id="cmpRightMeta" class="mono-dim">Idle</span>
+            </div>
+            <div class="pane-canvas-box">
+              <canvas id="cmpRightPixels" width="512" height="512"></canvas>
+              <canvas id="cmpRightOverlay" width="512" height="512"></canvas>
+            </div>
+            <div class="linear-progress">
+              <div id="cmpRightBar" class="linear-progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: Live Telemetry & Prometheus/Grafana Integration -->
+    <div id="tab-telemetry" class="tab-panel" role="tabpanel" aria-labelledby="btnTabTelemetry">
+      <div class="telemetry-shell">
+        <div class="telemetry-topbar">
+          <div>
+            <h2>Live Cluster Telemetry &amp; Observability</h2>
+            <p class="section-caption">Streaming metrik 1 Hz terhubung dengan eksportir OpenMetrics Prometheus (<code>/metrics</code>).</p>
+          </div>
+          <div class="telemetry-actions">
+            <button id="btnPauseTelemetry" class="btn btn-secondary" type="button" aria-pressed="false">
+              <span>Pause Stream</span>
+            </button>
+            <a href="/metrics" target="_blank" rel="noopener" class="btn btn-secondary">/metrics</a>
+            <a href="http://localhost:9090" target="_blank" rel="noopener" class="btn btn-secondary">Prometheus :9090</a>
+            <a href="http://localhost:3000" target="_blank" rel="noopener" class="btn btn-secondary">Grafana :3000</a>
+          </div>
+        </div>
+
+        <div class="telemetry-grid">
+          <div class="chart-card">
+            <div class="section-head">
+              <h2>Throughput &amp; Network Latency</h2>
+              <span id="telSummaryThroughput" class="mono-dim">0.0 t/s &middot; 0.0 ms</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="chartThroughput"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="section-head">
+              <h2>Dynamic Load Distribution (Tiles / Worker)</h2>
+              <span id="telSummaryBalance" class="mono-dim">Live per-node count</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="chartDistribution"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card full-width">
+            <div class="section-head">
+              <h2>Cluster Aggregate CPU Utilization (%)</h2>
+              <span class="mono-dim">Docker Compose: <code>docker compose -f docker/docker-compose.yml up --scale worker=8</code></span>
+            </div>
+            <div class="chart-canvas-wrap short">
+              <canvas id="chartCpu"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

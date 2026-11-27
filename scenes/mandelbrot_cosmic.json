@@ -1,0 +1,19 @@
+{
+  "name": "Cosmic Mandelbrot + Matrix Convolution",
+  "engine": "mandelbrot_convolution",
+  "description": "Iterasi kompleks Mandelbrot kedalaman tinggi pada matriks 4096x4096 di kawasan Seahorse Valley ditambah konvolusi matriks Sharpen 3x3 dan Bloom 5x5.",
+  "samples_per_pixel": 1,
+  "max_bounces": 1,
+  "fractal": {
+    "center_re": -0.743643887037151,
+    "center_im": 0.13182590420533,
+    "zoom": 65.0,
+    "max_iterations": 480
+  },
+  "convolution": {
+    "enabled": true,
+    "sharpen_strength": 0.55,
+    "bloom_strength": 0.42,
+    "bloom_threshold": 0.58
+  }
+}

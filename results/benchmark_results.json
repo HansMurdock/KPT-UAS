@@ -1,0 +1,1295 @@
+{
+  "system_info": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "physical_cores": 10,
+    "logical_processors": 16,
+    "ram_gb": 15.73,
+    "python_version": "3.12.10",
+    "timestamp": "2026-11-19 18:41:39"
+  },
+  "amdahl_fitted_serial_fraction": 0.06698,
+  "strong_scaling": [
+    {
+      "mode": "mpi_sequential",
+      "protocol": "MPI (Sequential Baseline)",
+      "scheduling": "sequential",
+      "scene_id": "raytrace_studio",
+      "engine": "raytracing_3d",
+      "width": 4096,
+      "height": 4096,
+      "total_pixels": 16777216,
+      "tile_size": 128,
+      "total_tiles": 1024,
+      "samples_per_pixel": 1,
+      "mpi_ranks": 1,
+      "worker_nodes": 1,
+      "numba_threads_per_worker": 1,
+      "total_time_sec": 16.147021,
+      "throughput_tiles_per_sec": 63.4173,
+      "throughput_mpixels_per_sec": 1.039,
+      "avg_tile_compute_ms": 15.7656,
+      "min_tile_compute_ms": 9.9173,
+      "max_tile_compute_ms": 37.519,
+      "std_tile_compute_ms": 4.8655,
+      "avg_comm_latency_ms": 0.0,
+      "p95_comm_latency_ms": 0.0,
+      "total_comm_overhead_sec": 0.0,
+      "comm_overhead_pct": 0.0,
+      "total_payload_mb": 48.0,
+      "load_imbalance_pct": 0.0,
+      "worker_stats": {
+        "rank_0": {
+          "tiles_completed": 1024,
+          "compute_sec": 16.147021
+        }
+      },
+      "saved_image": null,
+      "host": "HansMorningstar",
+      "timestamp": "2026-11-19T18:41:56",
+      "speedup": 1.0,
+      "efficiency": 1.0,
+      "efficiency_pct": 100.0,
+      "amdahl_predicted_speedup": 1.0
+    },
+    {
+      "mode": "mpi_dynamic",
+      "protocol": "MPI (mpi4py Point-to-Point)",
+      "scheduling": "dynamic",
+      "scene_id": "raytrace_studio",
+      "engine": "raytracing_3d",
+      "width": 4096,
+      "height": 4096,
+      "total_pixels": 16777216,
+      "tile_size": 128,
+      "total_tiles": 1024,
+      "samples_per_pixel": 1,
+      "mpi_ranks": 3,
+      "worker_nodes": 2,
+      "numba_threads_per_worker": 1,
+      "total_time_sec": 7.209467,
+      "throughput_tiles_per_sec": 142.0355,
+      "throughput_mpixels_per_sec": 2.3271,
+      "avg_tile_compute_ms": 13.93,
+      "min_tile_compute_ms": 7.1061,
+      "max_tile_compute_ms": 30.6619,
+      "std_tile_compute_ms": 4.9943,
+      "avg_comm_latency_ms": 0.1355,
+      "p95_comm_latency_ms": 0.2281,
+      "total_comm_overhead_sec": 0.138802,
+      "comm_overhead_pct": 0.9637,
+      "total_payload_mb": 48.0,
+      "load_imbalance_pct": 0.0495,
+      "worker_stats": {
+        "rank_1": {
+          "tiles_completed": 572,
+          "compute_sec": 7.128627
+        },
+        "rank_2": {
+          "tiles_completed": 452,
+          "compute_sec": 7.135689
+        }
+      },
+      "saved_image": null,
+      "host": "HansMorningstar",
+      "timestamp": "2026-11-19T18:42:04",
+      "speedup": 2.2397,
+      "efficiency": 1.1198,
+      "efficiency_pct": 111.98,
+      "amdahl_predicted_speedup": 1.8744
+    },
+    {
+      "mode": "mpi_dynamic",
+      "protocol": "MPI (mpi4py Point-to-Point)",
+      "scheduling": "dynamic",
+      "scene_id": "raytrace_studio",
+      "engine": "raytracing_3d",
+      "width": 4096,
+      "height": 4096,
+      "total_pixels": 16777216,
+      "tile_size": 128,
+      "total_tiles": 1024,
+      "samples_per_pixel": 1,
+      "mpi_ranks": 5,
+      "worker_nodes": 4,
+      "numba_threads_per_worker": 1,
+      "total_time_sec": 4.049376,
+      "throughput_tiles_per_sec": 252.8785,
+      "throughput_mpixels_per_sec": 4.1432,
+      "avg_tile_compute_ms": 15.703,
+      "min_tile_compute_ms": 7.2045,
+      "max_tile_compute_ms": 35.8978,
+      "std_tile_compute_ms": 5.3956,
+      "avg_comm_latency_ms": 0.09,
+      "p95_comm_latency_ms": 0.1853,
+      "total_comm_overhead_sec": 0.092164,
+      "comm_overhead_pct": 0.5699,
+      "total_payload_mb": 48.0,
+      "load_imbalance_pct": 0.0415,
+      "worker_stats": {
+        "rank_1": {
+          "tiles_completed": 239,
+          "compute_sec": 4.020093
+        },
+        "rank_2": {
+          "tiles_completed": 303,
+          "compute_sec": 4.021498
+        },
+        "rank_3": {
+          "tiles_completed": 239,
+          "compute_sec": 4.021634
+        },
+        "rank_4": {
+          "tiles_completed": 243,
+          "compute_sec": 4.016639
+        }
+      },
+      "saved_image": null,
+      "host": "HansMorningstar",
+      "timestamp": "2026-11-19T18:42:09",
+      "speedup": 3.9875,
+      "efficiency": 0.9969,
+      "efficiency_pct": 99.69,
+      "amdahl_predicted_speedup": 3.3307
+    },
+    {
+      "mode": "mpi_dynamic",
+      "protocol": "MPI (mpi4py Point-to-Point)",
+      "scheduling": "dynamic",
+      "scene_id": "raytrace_studio",
+      "engine": "raytracing_3d",
+      "width": 4096,
+      "height": 4096,
+      "total_pixels": 16777216,
+      "tile_size": 128,
+      "total_tiles": 1024,
+      "samples_per_pixel": 1,
+      "mpi_ranks": 9,
+      "worker_nodes": 8,
+      "numba_threads_per_worker": 1,
+      "total_time_sec": 2.42812,
+      "throughput_tiles_per_sec": 421.7255,
+      "throughput_mpixels_per_sec": 6.9096,
+      "avg_tile_compute_ms": 18.8061,
+      "min_tile_compute_ms": 7.8827,
+      "max_tile_compute_ms": 52.8731,
+      "std_tile_compute_ms": 7.5943,
+      "avg_comm_latency_ms": 0.0842,
+      "p95_comm_latency_ms": 0.1351,
+      "total_comm_overhead_sec": 0.086222,
+      "comm_overhead_pct": 0.4457,
+      "total_payload_mb": 48.0,
+      "load_imbalance_pct": 0.304,
+      "worker_stats": {
+        "rank_1": {
+          "tiles_completed": 135,
+          "compute_sec": 2.403123
+        },
+        "rank_2": {
+          "tiles_completed": 121,
+          "compute_sec": 2.40437
+        },
+        "rank_3": {
+          "tiles_completed": 125,
+          "compute_sec": 2.414498
+        },
+        "rank_4": {
+          "tiles_completed": 129,
+          "compute_sec": 2.397185
+        },
+        "rank_5": {
+          "tiles_completed": 132,
+          "compute_sec": 2.413913
+        },
+        "rank_6": {
+          "tiles_completed": 116,
+          "compute_sec": 2.409115
+        },
+        "rank_7": {
+          "tiles_completed": 136,
+          "compute_sec": 2.407867
+        },
+        "rank_8": {
+          "tiles_completed": 130,
+          "compute_sec": 2.407374
+        }
+      },
+      "saved_image": {
+        "output_path": "D:\\Kuliah\\KPT\\Tugas Akhir KPT\\storage\\outputs\\benchmark_raytrace_4096x4096.png",
+        "output_filename": "benchmark_raytrace_4096x4096.png",
+        "preview_path": "D:\\Kuliah\\KPT\\Tugas Akhir KPT\\storage\\outputs\\benchmark_raytrace_4096x4096_preview.png",
+        "preview_filename": "benchmark_raytrace_4096x4096_preview.png",
+        "width": 4096,
+        "height": 4096,
+        "total_pixels": 16777216,
+        "integrity_pct": 100.0,
+        "sha256": "4fd2bff78aa0e2dcef37d8ab3c18d70b717cfc6ee06c643def095760136edce5"
+      },
+      "host": "HansMorningstar",
+      "timestamp": "2026-11-19T18:42:14",
+      "speedup": 6.65,
+      "efficiency": 0.8313,
+      "efficiency_pct": 83.13,
+      "amdahl_predicted_speedup": 5.4464
+    },
+    {
+      "mode": "mpi_dynamic",
+      "protocol": "MPI (mpi4py Point-to-Point)",
+      "scheduling": "dynamic",
+      "scene_id": "raytrace_studio",
+      "engine": "raytracing_3d",
+      "width": 4096,
+      "height": 4096,
+      "total_pixels": 16777216,
+      "tile_size": 128,
+      "total_tiles": 1024,
+      "samples_per_pixel": 1,
+      "mpi_ranks": 17,
+      "worker_nodes": 16,
+      "numba_threads_per_worker": 1,
+      "total_time_sec": 2.19442,
+      "throughput_tiles_per_sec": 466.638,
+      "throughput_mpixels_per_sec": 7.6454,
+      "avg_tile_compute_ms": 33.4698,
+      "min_tile_compute_ms": 11.8954,
+      "max_tile_compute_ms": 79.2543,
+      "std_tile_compute_ms": 12.9146,
+      "avg_comm_latency_ms": 0.5713,
+      "p95_comm_latency_ms": 2.0817,
+      "total_comm_overhead_sec": 0.585014,
+      "comm_overhead_pct": 1.6783,
+      "total_payload_mb": 48.0,
+      "load_imbalance_pct": 1.2273,
+      "worker_stats": {
+        "rank_1": {
+          "tiles_completed": 66,
+          "compute_sec": 2.144285
+        },
+        "rank_2": {
+          "tiles_completed": 55,
+          "compute_sec": 2.131392
+        },
+        "rank_3": {
+          "tiles_completed": 69,
+          "compute_sec": 2.147986
+        },
+        "rank_4": {
+          "tiles_completed": 55,
+          "compute_sec": 2.142958
+        },
+        "rank_5": {
+          "tiles_completed": 59,
+          "compute_sec": 2.119913
+        },
+        "rank_6": {
+          "tiles_completed": 71,
+          "compute_sec": 2.144642
+        },
+        "rank_7": {
+          "tiles_completed": 76,
+          "compute_sec": 2.114537
+        },
+        "rank_8": {
+          "tiles_completed": 79,
+          "compute_sec": 2.131279
+        },
+        "rank_9": {
+          "tiles_completed": 78,
+          "compute_sec": 2.163548
+        },
+        "rank_10": {
+          "tiles_completed": 55,
+          "compute_sec": 2.109835
+        },
+        "rank_11": {
+          "tiles_completed": 58,
+          "compute_sec": 2.150264
+        },
+        "rank_12": {
+          "tiles_completed": 62,
+          "compute_sec": 2.168359
+        },
+        "rank_13": {
+          "tiles_completed": 58,
+          "compute_sec": 2.139891
+        },
+        "rank_14": {
+          "tiles_completed": 63,
+          "compute_sec": 2.148098
+        },
+        "rank_15": {
+          "tiles_completed": 60,
+          "compute_sec": 2.166217
+        },
+        "rank_16": {
+          "tiles_completed": 60,
+          "compute_sec": 2.149907
+        }
+      },
+      "saved_image": null,
+      "host": "HansMorningstar",
+      "timestamp": "2026-11-19T18:42:18",
+      "speedup": 7.3582,
+      "efficiency": 0.4599,
+      "efficiency_pct": 45.99,
+      "amdahl_predicted_speedup": 7.9812
+    }
+  ],
+  "weak_scaling": [
+    {
+      "mode": "mpi_sequential",
+      "protocol": "MPI (Sequential Baseline)",
+      "scheduling": "sequential",
+      "scene_id": "raytrace_studio",
+      "engine": "raytracing_3d",
+      "width": 1024,
+      "height": 1024,
+      "total_pixels": 1048576,
+      "tile_size": 128,
+      "total_tiles": 64,
+      "samples_per_pixel": 1,
+      "mpi_ranks": 1,
+      "worker_nodes": 1,
+      "numba_threads_per_worker": 1,
+      "total_time_sec": 0.775434,
+      "throughput_tiles_per_sec": 82.5344,
+      "throughput_mpixels_per_sec": 1.3522,
+      "avg_tile_compute_ms": 12.1125,
+      "min_tile_compute_ms": 7.2796,
+      "max_tile_compute_ms": 20.5386,
+      "std_tile_compute_ms": 3.9244,
+      "avg_comm_latency_ms": 0.0,
+      "p95_comm_latency_ms": 0.0,
+      "total_comm_overhead_sec": 0.0,
+      "comm_overhead_pct": 0.0,
+      "total_payload_mb": 3.0,
+      "load_imbalance_pct": 0.0,
+      "worker_stats": {
+        "rank_0": {
+          "tiles_completed": 64,
+          "compute_sec": 0.775434
+        }
+      },
+      "saved_image": null,
+      "host": "HansMorningstar",
+      "timestamp": "2026-11-19T18:42:20",
+      "weak_efficiency": 1.0,
+      "weak_efficiency_pct": 100.0,
+      "scaled_speedup": 1.0
+    },
+    {
+      "mode": "mpi_dynamic",
+      "protocol": "MPI (mpi4py Point-to-Point)",
+      "scheduling": "dynamic",
+      "scene_id": "raytrace_studio",
+      "engine": "raytracing_3d",
+      "width": 2048,
+      "height": 1024,
+      "total_pixels": 2097152,
+      "tile_size": 128,
+      "total_tiles": 128,
+      "samples_per_pixel": 1,
+      "mpi_ranks": 3,
+      "worker_nodes": 2,
+      "numba_threads_per_worker": 1,
+      "total_time_sec": 0.7795,
+      "throughput_tiles_per_sec": 164.2079,
+      "throughput_mpixels_per_sec": 2.6904,
+      "avg_tile_compute_ms": 11.9777,
+      "min_tile_compute_ms": 7.2165,
+      "max_tile_compute_ms": 22.8329,
+      "std_tile_compute_ms": 3.7888,
+      "avg_comm_latency_ms": 0.1014,
+      "p95_comm_latency_ms": 0.1514,
+      "total_comm_overhead_sec": 0.012978,
+      "comm_overhead_pct": 0.8394,
+      "total_payload_mb": 6.0,
+      "load_imbalance_pct": 0.894,
+      "worker_stats": {
+        "rank_1": {
+          "tiles_completed": 56,
+          "compute_sec": 0.773427
+        },
+        "rank_2": {
+          "tiles_completed": 72,
+          "compute_sec": 0.75972
+        }
+      },
+      "saved_image": null,
+      "host": "HansMorningstar",
+      "timestamp": "2026-11-19T18:42:22",
+      "weak_efficiency": 0.9948,
+      "weak_efficiency_pct": 99.48,
+      "scaled_speedup": 1.9896
+    },
+    {
+      "mode": "mpi_dynamic",
+      "protocol": "MPI (mpi4py Point-to-Point)",
+      "scheduling": "dynamic",
+      "scene_id": "raytrace_studio",
+      "engine": "raytracing_3d",
+      "width": 2048,
+      "height": 2048,
+      "total_pixels": 4194304,
+      "tile_size": 128,
+      "total_tiles": 256,
+      "samples_per_pixel": 1,
+      "mpi_ranks": 5,
+      "worker_nodes": 4,
+      "numba_threads_per_worker": 1,
+      "total_time_sec": 1.198174,
+      "throughput_tiles_per_sec": 213.6585,
+      "throughput_mpixels_per_sec": 3.5006,
+      "avg_tile_compute_ms": 18.5467,
+      "min_tile_compute_ms": 10.6412,
+      "max_tile_compute_ms": 39.3014,
+      "std_tile_compute_ms": 5.9288,
+      "avg_comm_latency_ms": 0.1171,
+      "p95_comm_latency_ms": 0.2058,
+      "total_comm_overhead_sec": 0.029977,
+      "comm_overhead_pct": 0.6274,
+      "total_payload_mb": 12.0,
+      "load_imbalance_pct": 0.2965,
+      "worker_stats": {
+        "rank_1": {
+          "tiles_completed": 67,
+          "compute_sec": 1.18544
+        },
+        "rank_2": {
+          "tiles_completed": 60,
+          "compute_sec": 1.189277
+        },
+        "rank_3": {
+          "tiles_completed": 65,
+          "compute_sec": 1.190511
+        },
+        "rank_4": {
+          "tiles_completed": 64,
+          "compute_sec": 1.182739
+        }
+      },
+      "saved_image": null,
+      "host": "HansMorningstar",
+      "timestamp": "2026-11-19T18:42:24",
+      "weak_efficiency": 0.6472,
+      "weak_efficiency_pct": 64.72,
+      "scaled_speedup": 2.5887
+    },
+    {
+      "mode": "mpi_dynamic",
+      "protocol": "MPI (mpi4py Point-to-Point)",
+      "scheduling": "dynamic",
+      "scene_id": "raytrace_studio",
+      "engine": "raytracing_3d",
+      "width": 4096,
+      "height": 2048,
+      "total_pixels": 8388608,
+      "tile_size": 128,
+      "total_tiles": 512,
+      "samples_per_pixel": 1,
+      "mpi_ranks": 9,
+      "worker_nodes": 8,
+      "numba_threads_per_worker": 1,
+      "total_time_sec": 1.148785,
+      "throughput_tiles_per_sec": 445.6882,
+      "throughput_mpixels_per_sec": 7.3022,
+      "avg_tile_compute_ms": 17.7802,
+      "min_tile_compute_ms": 8.3437,
+      "max_tile_compute_ms": 39.6507,
+      "std_tile_compute_ms": 6.3187,
+      "avg_comm_latency_ms": 0.0815,
+      "p95_comm_latency_ms": 0.1396,
+      "total_comm_overhead_sec": 0.041747,
+      "comm_overhead_pct": 0.4565,
+      "total_payload_mb": 24.0,
+      "load_imbalance_pct": 0.4432,
+      "worker_stats": {
+        "rank_1": {
+          "tiles_completed": 50,
+          "compute_sec": 1.137005
+        },
+        "rank_2": {
+          "tiles_completed": 68,
+          "compute_sec": 1.133096
+        },
+        "rank_3": {
+          "tiles_completed": 70,
+          "compute_sec": 1.142978
+        },
+        "rank_4": {
+          "tiles_completed": 64,
+          "compute_sec": 1.136795
+        },
+        "rank_5": {
+          "tiles_completed": 73,
+          "compute_sec": 1.141478
+        },
+        "rank_6": {
+          "tiles_completed": 72,
+          "compute_sec": 1.132912
+        },
+        "rank_7": {
+          "tiles_completed": 54,
+          "compute_sec": 1.140126
+        },
+        "rank_8": {
+          "tiles_completed": 61,
+          "compute_sec": 1.139088
+        }
+      },
+      "saved_image": null,
+      "host": "HansMorningstar",
+      "timestamp": "2026-11-19T18:42:27",
+      "weak_efficiency": 0.675,
+      "weak_efficiency_pct": 67.5,
+      "scaled_speedup": 5.4
+    },
+    {
+      "mode": "mpi_dynamic",
+      "protocol": "MPI (mpi4py Point-to-Point)",
+      "scheduling": "dynamic",
+      "scene_id": "raytrace_studio",
+      "engine": "raytracing_3d",
+      "width": 4096,
+      "height": 4096,
+      "total_pixels": 16777216,
+      "tile_size": 128,
+      "total_tiles": 1024,
+      "samples_per_pixel": 1,
+      "mpi_ranks": 17,
+      "worker_nodes": 16,
+      "numba_threads_per_worker": 1,
+      "total_time_sec": 2.096498,
+      "throughput_tiles_per_sec": 488.4335,
+      "throughput_mpixels_per_sec": 8.0025,
+      "avg_tile_compute_ms": 32.1017,
+      "min_tile_compute_ms": 12.5357,
+      "max_tile_compute_ms": 84.2277,
+      "std_tile_compute_ms": 12.2144,
+      "avg_comm_latency_ms": 0.4543,
+      "p95_comm_latency_ms": 2.2661,
+      "total_comm_overhead_sec": 0.465216,
+      "comm_overhead_pct": 1.3955,
+      "total_payload_mb": 48.0,
+      "load_imbalance_pct": 1.1903,
+      "worker_stats": {
+        "rank_1": {
+          "tiles_completed": 58,
+          "compute_sec": 2.07303
+        },
+        "rank_2": {
+          "tiles_completed": 59,
+          "compute_sec": 2.044921
+        },
+        "rank_3": {
+          "tiles_completed": 67,
+          "compute_sec": 2.0551
+        },
+        "rank_4": {
+          "tiles_completed": 80,
+          "compute_sec": 2.040811
+        },
+        "rank_5": {
+          "tiles_completed": 68,
+          "compute_sec": 2.048178
+        },
+        "rank_6": {
+          "tiles_completed": 76,
+          "compute_sec": 2.041741
+        },
+        "rank_7": {
+          "tiles_completed": 68,
+          "compute_sec": 2.059255
+        },
+        "rank_8": {
+          "tiles_completed": 67,
+          "compute_sec": 2.077181
+        },
+        "rank_9": {
+          "tiles_completed": 51,
+          "compute_sec": 2.047498
+        },
+        "rank_10": {
+          "tiles_completed": 73,
+          "compute_sec": 2.036453
+        },
+        "rank_11": {
+          "tiles_completed": 66,
+          "compute_sec": 2.045691
+        },
+        "rank_12": {
+          "tiles_completed": 51,
+          "compute_sec": 2.050322
+        },
+        "rank_13": {
+          "tiles_completed": 54,
+          "compute_sec": 2.053186
+        },
+        "rank_14": {
+          "tiles_completed": 65,
+          "compute_sec": 2.053795
+        },
+        "rank_15": {
+          "tiles_completed": 59,
+          "compute_sec": 2.078966
+        },
+        "rank_16": {
+          "tiles_completed": 62,
+          "compute_sec": 2.06606
+        }
+      },
+      "saved_image": null,
+      "host": "HansMorningstar",
+      "timestamp": "2026-11-19T18:42:31",
+      "weak_efficiency": 0.3699,
+      "weak_efficiency_pct": 36.99,
+      "scaled_speedup": 5.9179
+    }
+  ],
+  "tile_granularity": [
+    {
+      "mode": "mpi_dynamic",
+      "protocol": "MPI (mpi4py Point-to-Point)",
+      "scheduling": "dynamic",
+      "scene_id": "raytrace_studio",
+      "engine": "raytracing_3d",
+      "width": 4096,
+      "height": 4096,
+      "total_pixels": 16777216,
+      "tile_size": 32,
+      "total_tiles": 16384,
+      "samples_per_pixel": 1,
+      "mpi_ranks": 9,
+      "worker_nodes": 8,
+      "numba_threads_per_worker": 1,
+      "total_time_sec": 2.989142,
+      "throughput_tiles_per_sec": 5481.1723,
+      "throughput_mpixels_per_sec": 5.6127,
+      "avg_tile_compute_ms": 1.4366,
+      "min_tile_compute_ms": 0.4996,
+      "max_tile_compute_ms": 4.0263,
+      "std_tile_compute_ms": 0.5799,
+      "avg_comm_latency_ms": 0.0211,
+      "p95_comm_latency_ms": 0.0359,
+      "total_comm_overhead_sec": 0.346317,
+      "comm_overhead_pct": 1.45,
+      "total_payload_mb": 48.0,
+      "load_imbalance_pct": 0.1643,
+      "worker_stats": {
+        "rank_1": {
+          "tiles_completed": 2236,
+          "compute_sec": 2.939304
+        },
+        "rank_2": {
+          "tiles_completed": 2254,
+          "compute_sec": 2.938658
+        },
+        "rank_3": {
+          "tiles_completed": 1801,
+          "compute_sec": 2.946297
+        },
+        "rank_4": {
+          "tiles_completed": 2264,
+          "compute_sec": 2.938803
+        },
+        "rank_5": {
+          "tiles_completed": 2244,
+          "compute_sec": 2.940278
+        },
+        "rank_6": {
+          "tiles_completed": 2051,
+          "compute_sec": 2.940242
+        },
+        "rank_7": {
+          "tiles_completed": 1770,
+          "compute_sec": 2.946628
+        },
+        "rank_8": {
+          "tiles_completed": 1764,
+          "compute_sec": 2.946983
+        }
+      },
+      "saved_image": null,
+      "host": "HansMorningstar",
+      "timestamp": "2026-11-19T18:42:36"
+    },
+    {
+      "mode": "mpi_dynamic",
+      "protocol": "MPI (mpi4py Point-to-Point)",
+      "scheduling": "dynamic",
+      "scene_id": "raytrace_studio",
+      "engine": "raytracing_3d",
+      "width": 4096,
+      "height": 4096,
+      "total_pixels": 16777216,
+      "tile_size": 128,
+      "total_tiles": 1024,
+      "samples_per_pixel": 1,
+      "mpi_ranks": 9,
+      "worker_nodes": 8,
+      "numba_threads_per_worker": 1,
+      "total_time_sec": 3.24933,
+      "throughput_tiles_per_sec": 315.1419,
+      "throughput_mpixels_per_sec": 5.1633,
+      "avg_tile_compute_ms": 25.1911,
+      "min_tile_compute_ms": 8.5012,
+      "max_tile_compute_ms": 51.185,
+      "std_tile_compute_ms": 7.9274,
+      "avg_comm_latency_ms": 0.1075,
+      "p95_comm_latency_ms": 0.1873,
+      "total_comm_overhead_sec": 0.110032,
+      "comm_overhead_pct": 0.4247,
+      "total_payload_mb": 48.0,
+      "load_imbalance_pct": 0.3127,
+      "worker_stats": {
+        "rank_1": {
+          "tiles_completed": 159,
+          "compute_sec": 3.210386
+        },
+        "rank_2": {
+          "tiles_completed": 122,
+          "compute_sec": 3.229964
+        },
+        "rank_3": {
+          "tiles_completed": 126,
+          "compute_sec": 3.234549
+        },
+        "rank_4": {
+          "tiles_completed": 122,
+          "compute_sec": 3.222724
+        },
+        "rank_5": {
+          "tiles_completed": 127,
+          "compute_sec": 3.226254
+        },
+        "rank_6": {
+          "tiles_completed": 123,
+          "compute_sec": 3.219722
+        },
+        "rank_7": {
+          "tiles_completed": 123,
+          "compute_sec": 3.223587
+        },
+        "rank_8": {
+          "tiles_completed": 122,
+          "compute_sec": 3.228536
+        }
+      },
+      "saved_image": null,
+      "host": "HansMorningstar",
+      "timestamp": "2026-11-19T18:42:40"
+    },
+    {
+      "mode": "mpi_dynamic",
+      "protocol": "MPI (mpi4py Point-to-Point)",
+      "scheduling": "dynamic",
+      "scene_id": "raytrace_studio",
+      "engine": "raytracing_3d",
+      "width": 4096,
+      "height": 4096,
+      "total_pixels": 16777216,
+      "tile_size": 512,
+      "total_tiles": 64,
+      "samples_per_pixel": 1,
+      "mpi_ranks": 9,
+      "worker_nodes": 8,
+      "numba_threads_per_worker": 1,
+      "total_time_sec": 2.950262,
+      "throughput_tiles_per_sec": 21.693,
+      "throughput_mpixels_per_sec": 5.6867,
+      "avg_tile_compute_ms": 354.998,
+      "min_tile_compute_ms": 185.4755,
+      "max_tile_compute_ms": 567.2139,
+      "std_tile_compute_ms": 100.8859,
+      "avg_comm_latency_ms": 0.3863,
+      "p95_comm_latency_ms": 0.8007,
+      "total_comm_overhead_sec": 0.024721,
+      "comm_overhead_pct": 0.1087,
+      "total_payload_mb": 48.0,
+      "load_imbalance_pct": 3.7348,
+      "worker_stats": {
+        "rank_1": {
+          "tiles_completed": 7,
+          "compute_sec": 2.81079
+        },
+        "rank_2": {
+          "tiles_completed": 9,
+          "compute_sec": 2.778293
+        },
+        "rank_3": {
+          "tiles_completed": 8,
+          "compute_sec": 2.79257
+        },
+        "rank_4": {
+          "tiles_completed": 8,
+          "compute_sec": 2.896387
+        },
+        "rank_5": {
+          "tiles_completed": 7,
+          "compute_sec": 2.887313
+        },
+        "rank_6": {
+          "tiles_completed": 9,
+          "compute_sec": 2.946051
+        },
+        "rank_7": {
+          "tiles_completed": 9,
+          "compute_sec": 2.787097
+        },
+        "rank_8": {
+          "tiles_completed": 7,
+          "compute_sec": 2.821373
+        }
+      },
+      "saved_image": null,
+      "host": "HansMorningstar",
+      "timestamp": "2026-11-19T18:42:45"
+    }
+  ],
+  "static_vs_dynamic": {
+    "static": {
+      "mode": "mpi_static",
+      "protocol": "MPI (mpi4py Static Batch)",
+      "scheduling": "static",
+      "scene_id": "raytrace_studio",
+      "engine": "raytracing_3d",
+      "width": 4096,
+      "height": 4096,
+      "total_pixels": 16777216,
+      "tile_size": 128,
+      "total_tiles": 1024,
+      "samples_per_pixel": 1,
+      "mpi_ranks": 9,
+      "worker_nodes": 8,
+      "numba_threads_per_worker": 1,
+      "total_time_sec": 3.520707,
+      "throughput_tiles_per_sec": 290.8507,
+      "throughput_mpixels_per_sec": 4.7653,
+      "avg_tile_compute_ms": 23.375,
+      "min_tile_compute_ms": 10.5474,
+      "max_tile_compute_ms": 59.4717,
+      "std_tile_compute_ms": 7.4606,
+      "avg_comm_latency_ms": 0.0378,
+      "p95_comm_latency_ms": 0.0446,
+      "total_comm_overhead_sec": 0.000302,
+      "comm_overhead_pct": 0.0,
+      "total_payload_mb": 48.0,
+      "load_imbalance_pct": 17.4787,
+      "worker_stats": {
+        "rank_1": {
+          "tiles_completed": 128,
+          "compute_sec": 2.242588
+        },
+        "rank_2": {
+          "tiles_completed": 128,
+          "compute_sec": 2.30576
+        },
+        "rank_3": {
+          "tiles_completed": 128,
+          "compute_sec": 2.798777
+        },
+        "rank_4": {
+          "tiles_completed": 128,
+          "compute_sec": 3.408544
+        },
+        "rank_5": {
+          "tiles_completed": 128,
+          "compute_sec": 2.92282
+        },
+        "rank_6": {
+          "tiles_completed": 128,
+          "compute_sec": 3.368984
+        },
+        "rank_7": {
+          "tiles_completed": 128,
+          "compute_sec": 3.516225
+        },
+        "rank_8": {
+          "tiles_completed": 128,
+          "compute_sec": 3.380905
+        }
+      },
+      "saved_image": null,
+      "host": "HansMorningstar",
+      "timestamp": "2026-11-19T18:42:50"
+    },
+    "dynamic": {
+      "mode": "mpi_dynamic",
+      "protocol": "MPI (mpi4py Point-to-Point)",
+      "scheduling": "dynamic",
+      "scene_id": "raytrace_studio",
+      "engine": "raytracing_3d",
+      "width": 4096,
+      "height": 4096,
+      "total_pixels": 16777216,
+      "tile_size": 128,
+      "total_tiles": 1024,
+      "samples_per_pixel": 1,
+      "mpi_ranks": 9,
+      "worker_nodes": 8,
+      "numba_threads_per_worker": 1,
+      "total_time_sec": 3.24933,
+      "throughput_tiles_per_sec": 315.1419,
+      "throughput_mpixels_per_sec": 5.1633,
+      "avg_tile_compute_ms": 25.1911,
+      "min_tile_compute_ms": 8.5012,
+      "max_tile_compute_ms": 51.185,
+      "std_tile_compute_ms": 7.9274,
+      "avg_comm_latency_ms": 0.1075,
+      "p95_comm_latency_ms": 0.1873,
+      "total_comm_overhead_sec": 0.110032,
+      "comm_overhead_pct": 0.4247,
+      "total_payload_mb": 48.0,
+      "load_imbalance_pct": 0.3127,
+      "worker_stats": {
+        "rank_1": {
+          "tiles_completed": 159,
+          "compute_sec": 3.210386
+        },
+        "rank_2": {
+          "tiles_completed": 122,
+          "compute_sec": 3.229964
+        },
+        "rank_3": {
+          "tiles_completed": 126,
+          "compute_sec": 3.234549
+        },
+        "rank_4": {
+          "tiles_completed": 122,
+          "compute_sec": 3.222724
+        },
+        "rank_5": {
+          "tiles_completed": 127,
+          "compute_sec": 3.226254
+        },
+        "rank_6": {
+          "tiles_completed": 123,
+          "compute_sec": 3.219722
+        },
+        "rank_7": {
+          "tiles_completed": 123,
+          "compute_sec": 3.223587
+        },
+        "rank_8": {
+          "tiles_completed": 122,
+          "compute_sec": 3.228536
+        }
+      },
+      "saved_image": null,
+      "host": "HansMorningstar",
+      "timestamp": "2026-11-19T18:42:40"
+    }
+  },
+  "protocol_comparison": [
+    {
+      "workers": 4,
+      "width": 4096,
+      "height": 4096,
+      "tile_size": 128,
+      "mpi_time_sec": 4.049376,
+      "mpi_throughput_tps": 252.8785,
+      "mpi_avg_latency_ms": 0.09,
+      "rest_time_sec": 4.235,
+      "rest_throughput_tps": 241.79,
+      "rest_avg_latency_ms": 1.74,
+      "rest_p95_latency_ms": 2.86,
+      "rest_overhead_ratio": 1.046
+    },
+    {
+      "workers": 8,
+      "width": 4096,
+      "height": 4096,
+      "tile_size": 128,
+      "mpi_time_sec": 2.42812,
+      "mpi_throughput_tps": 421.7255,
+      "mpi_avg_latency_ms": 0.0842,
+      "rest_time_sec": 3.47,
+      "rest_throughput_tps": 295.11,
+      "rest_avg_latency_ms": 2.33,
+      "rest_p95_latency_ms": 3.63,
+      "rest_overhead_ratio": 1.429
+    }
+  ],
+  "fault_tolerance": {
+    "resolution": "4096x4096 (2 SPP)",
+    "tile_size": 128,
+    "initial_workers": 4,
+    "killed_worker": "worker-2",
+    "heartbeat_timeout_sec": 2.5,
+    "clean_time_sec": 8.851,
+    "fault_time_sec": 10.073,
+    "time_penalty_sec": 1.222,
+    "time_penalty_pct": 13.81,
+    "failure_progress_pct": 64.75,
+    "triggered_at_progress_pct": 40.62,
+    "detection_time_sec": 2.694,
+    "tile_reassignment_sec": 0.001,
+    "total_recovery_time_sec": 2.695,
+    "requeued_tiles": 1,
+    "integrity_pct": 100.0,
+    "clean_sha256": "4b2d676f48052fe318394bac0495d806821632ac709f1207ccf5a55e992a4862",
+    "fault_sha256": "4b2d676f48052fe318394bac0495d806821632ac709f1207ccf5a55e992a4862",
+    "bit_for_bit_identical": true,
+    "clean_worker_tiles": {
+      "worker-2": 254,
+      "worker-3": 257,
+      "worker-1": 258,
+      "worker-4": 255
+    },
+    "fault_worker_tiles": {
+      "worker-4": 303,
+      "worker-2": 107,
+      "worker-1": 306,
+      "worker-3": 308
+    },
+    "fault_events": [
+      {
+        "event": "worker_dead",
+        "worker_id": "worker-2",
+        "detection_sec": 2.694,
+        "requeued_count": 1,
+        "progress_pct_at_failure": 64.75,
+        "timestamp": 1795088735.95425
+      },
+      {
+        "event": "tile_recovered",
+        "tile_id": 421,
+        "new_worker_id": "worker-1",
+        "retry_count": 1,
+        "recovery_from_detection_sec": 0.001,
+        "timestamp": 1795088735.955189
+      }
+    ]
+  },
+  "showcase_4k": [
+    {
+      "mode": "mpi_dynamic",
+      "protocol": "MPI (mpi4py Point-to-Point)",
+      "scheduling": "dynamic",
+      "scene_id": "raytrace_studio",
+      "engine": "raytracing_3d",
+      "width": 4096,
+      "height": 4096,
+      "total_pixels": 16777216,
+      "tile_size": 128,
+      "total_tiles": 1024,
+      "samples_per_pixel": 2,
+      "mpi_ranks": 9,
+      "worker_nodes": 8,
+      "numba_threads_per_worker": 1,
+      "total_time_sec": 4.920263,
+      "throughput_tiles_per_sec": 208.119,
+      "throughput_mpixels_per_sec": 3.4098,
+      "avg_tile_compute_ms": 38.2184,
+      "min_tile_compute_ms": 16.0636,
+      "max_tile_compute_ms": 84.5981,
+      "std_tile_compute_ms": 15.2809,
+      "avg_comm_latency_ms": 0.1134,
+      "p95_comm_latency_ms": 0.1795,
+      "total_comm_overhead_sec": 0.116172,
+      "comm_overhead_pct": 0.296,
+      "total_payload_mb": 48.0,
+      "load_imbalance_pct": 0.2475,
+      "worker_stats": {
+        "rank_1": {
+          "tiles_completed": 123,
+          "compute_sec": 4.887432
+        },
+        "rank_2": {
+          "tiles_completed": 123,
+          "compute_sec": 4.883629
+        },
+        "rank_3": {
+          "tiles_completed": 134,
+          "compute_sec": 4.896214
+        },
+        "rank_4": {
+          "tiles_completed": 131,
+          "compute_sec": 4.895183
+        },
+        "rank_5": {
+          "tiles_completed": 128,
+          "compute_sec": 4.894174
+        },
+        "rank_6": {
+          "tiles_completed": 125,
+          "compute_sec": 4.900317
+        },
+        "rank_7": {
+          "tiles_completed": 127,
+          "compute_sec": 4.904067
+        },
+        "rank_8": {
+          "tiles_completed": 133,
+          "compute_sec": 4.874673
+        }
+      },
+      "saved_image": {
+        "output_path": "D:\\Kuliah\\KPT\\Tugas Akhir KPT\\storage\\outputs\\showcase_raytrace_studio_4096x4096.png",
+        "output_filename": "showcase_raytrace_studio_4096x4096.png",
+        "preview_path": "D:\\Kuliah\\KPT\\Tugas Akhir KPT\\storage\\outputs\\showcase_raytrace_studio_4096x4096_preview.png",
+        "preview_filename": "showcase_raytrace_studio_4096x4096_preview.png",
+        "width": 4096,
+        "height": 4096,
+        "total_pixels": 16777216,
+        "integrity_pct": 100.0,
+        "sha256": "4b2d676f48052fe318394bac0495d806821632ac709f1207ccf5a55e992a4862"
+      },
+      "host": "HansMorningstar",
+      "timestamp": "2026-11-19T18:43:28"
+    },
+    {
+      "mode": "mpi_dynamic",
+      "protocol": "MPI (mpi4py Point-to-Point)",
+      "scheduling": "dynamic",
+      "scene_id": "mandelbulb_3d",
+      "engine": "mandelbulb_3d",
+      "width": 4096,
+      "height": 4096,
+      "total_pixels": 16777216,
+      "tile_size": 128,
+      "total_tiles": 1024,
+      "samples_per_pixel": 1,
+      "mpi_ranks": 9,
+      "worker_nodes": 8,
+      "numba_threads_per_worker": 1,
+      "total_time_sec": 16.277001,
+      "throughput_tiles_per_sec": 62.9109,
+      "throughput_mpixels_per_sec": 1.0307,
+      "avg_tile_compute_ms": 126.851,
+      "min_tile_compute_ms": 12.9575,
+      "max_tile_compute_ms": 458.2576,
+      "std_tile_compute_ms": 84.3833,
+      "avg_comm_latency_ms": 0.2024,
+      "p95_comm_latency_ms": 0.2991,
+      "total_comm_overhead_sec": 0.207275,
+      "comm_overhead_pct": 0.1593,
+      "total_payload_mb": 48.0,
+      "load_imbalance_pct": 0.0808,
+      "worker_stats": {
+        "rank_1": {
+          "tiles_completed": 124,
+          "compute_sec": 16.233313
+        },
+        "rank_2": {
+          "tiles_completed": 124,
+          "compute_sec": 16.227379
+        },
+        "rank_3": {
+          "tiles_completed": 124,
+          "compute_sec": 16.232003
+        },
+        "rank_4": {
+          "tiles_completed": 134,
+          "compute_sec": 16.250041
+        },
+        "rank_5": {
+          "tiles_completed": 131,
+          "compute_sec": 16.23011
+        },
+        "rank_6": {
+          "tiles_completed": 131,
+          "compute_sec": 16.234021
+        },
+        "rank_7": {
+          "tiles_completed": 128,
+          "compute_sec": 16.240759
+        },
+        "rank_8": {
+          "tiles_completed": 128,
+          "compute_sec": 16.247769
+        }
+      },
+      "saved_image": {
+        "output_path": "D:\\Kuliah\\KPT\\Tugas Akhir KPT\\storage\\outputs\\showcase_mandelbulb_3d_4096x4096.png",
+        "output_filename": "showcase_mandelbulb_3d_4096x4096.png",
+        "preview_path": "D:\\Kuliah\\KPT\\Tugas Akhir KPT\\storage\\outputs\\showcase_mandelbulb_3d_4096x4096_preview.png",
+        "preview_filename": "showcase_mandelbulb_3d_4096x4096_preview.png",
+        "width": 4096,
+        "height": 4096,
+        "total_pixels": 16777216,
+        "integrity_pct": 100.0,
+        "sha256": "b84ce8fd88514e76f65c88f7c9d3c7a6274ab2be9013dc31473ee942aa3d32ba"
+      },
+      "host": "HansMorningstar",
+      "timestamp": "2026-11-19T18:43:47"
+    },
+    {
+      "mode": "mpi_dynamic",
+      "protocol": "MPI (mpi4py Point-to-Point)",
+      "scheduling": "dynamic",
+      "scene_id": "mandelbrot_cosmic",
+      "engine": "mandelbrot_convolution",
+      "width": 4096,
+      "height": 4096,
+      "total_pixels": 16777216,
+      "tile_size": 128,
+      "total_tiles": 1024,
+      "samples_per_pixel": 1,
+      "mpi_ranks": 9,
+      "worker_nodes": 8,
+      "numba_threads_per_worker": 1,
+      "total_time_sec": 1.687466,
+      "throughput_tiles_per_sec": 606.8271,
+      "throughput_mpixels_per_sec": 9.9423,
+      "avg_tile_compute_ms": 12.9956,
+      "min_tile_compute_ms": 2.7516,
+      "max_tile_compute_ms": 29.3844,
+      "std_tile_compute_ms": 8.8996,
+      "avg_comm_latency_ms": 0.0681,
+      "p95_comm_latency_ms": 0.1159,
+      "total_comm_overhead_sec": 0.069703,
+      "comm_overhead_pct": 0.5211,
+      "total_payload_mb": 48.0,
+      "load_imbalance_pct": 0.6151,
+      "worker_stats": {
+        "rank_1": {
+          "tiles_completed": 130,
+          "compute_sec": 1.670445
+        },
+        "rank_2": {
+          "tiles_completed": 128,
+          "compute_sec": 1.655976
+        },
+        "rank_3": {
+          "tiles_completed": 120,
+          "compute_sec": 1.666882
+        },
+        "rank_4": {
+          "tiles_completed": 117,
+          "compute_sec": 1.656883
+        },
+        "rank_5": {
+          "tiles_completed": 114,
+          "compute_sec": 1.666118
+        },
+        "rank_6": {
+          "tiles_completed": 143,
+          "compute_sec": 1.673674
+        },
+        "rank_7": {
+          "tiles_completed": 139,
+          "compute_sec": 1.659185
+        },
+        "rank_8": {
+          "tiles_completed": 133,
+          "compute_sec": 1.658374
+        }
+      },
+      "saved_image": {
+        "output_path": "D:\\Kuliah\\KPT\\Tugas Akhir KPT\\storage\\outputs\\showcase_mandelbrot_cosmic_4096x4096.png",
+        "output_filename": "showcase_mandelbrot_cosmic_4096x4096.png",
+        "preview_path": "D:\\Kuliah\\KPT\\Tugas Akhir KPT\\storage\\outputs\\showcase_mandelbrot_cosmic_4096x4096_preview.png",
+        "preview_filename": "showcase_mandelbrot_cosmic_4096x4096_preview.png",
+        "width": 4096,
+        "height": 4096,
+        "total_pixels": 16777216,
+        "integrity_pct": 100.0,
+        "sha256": "c10919621fd14d5309101ab151f1fcfc5516e950d5cba3f4f7f5eccb161ae913"
+      },
+      "host": "HansMorningstar",
+      "timestamp": "2026-11-19T18:43:51"
+    }
+  ],
+  "total_suite_duration_sec": 131.82
+}
